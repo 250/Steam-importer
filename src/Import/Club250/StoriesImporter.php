@@ -66,7 +66,7 @@ final readonly class StoriesImporter
                     'INSERT INTO c250_sale (name, start, end) VALUES (:name, :start, :end)',
                     $sale[0],
                 );
-                $this->logger->info("Imported $sale[0][name].");
+                $this->logger->info(sprintf('Imported %s.', $sale[0]['name']));
             }
         });
     }
