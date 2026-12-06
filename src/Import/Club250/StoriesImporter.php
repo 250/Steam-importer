@@ -52,13 +52,6 @@ final readonly class StoriesImporter
         $sale = iterator_to_array($this->porter->import(new Import(new GetClub250Sale($apiToken))));
 
         $this->database->transactional(function () use ($sale): void {
-            $this->database->executeStatement(
-                'CREATE TABLE IF NOT EXISTS c250_sale (
-                    name TEXT NOT NULL,
-                    start TEXT NOT NULL,
-                    end TEXT NOT NULL
-                )'
-            );
             $this->database->executeStatement('DELETE FROM c250_sale');
 
             if (count($sale)) {
