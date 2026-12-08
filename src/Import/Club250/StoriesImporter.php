@@ -41,26 +41,6 @@ final readonly class StoriesImporter
 
         $this->logger->info('Finished importing stories.');
 
-        $this->importSale($apiToken);
-
         $this->logger->info('All done :^)');
-    }
-
-    private function importSale(string $apiToken): void
-    {
-        // Fetch first so an upstream failure retains the last known sale.
-        $sale = iterator_to_array($this->porter->import(new Import(new GetClub250Sale($apiToken))));
-
-        $this->database->transactional(function () use ($sale): void {
-            $this->database->executeStatement('DELETE FROM c250_sale');
-
-            if (count($sale)) {
-                $this->database->executeStatement(
-                    'INSERT INTO c250_sale (name, start, end) VALUES (:name, :start, :end)',
-                    $sale[0],
-                );
-                $this->logger->info(sprintf('Imported %s.', $sale[0]['name']));
-            }
-        });
     }
 }
