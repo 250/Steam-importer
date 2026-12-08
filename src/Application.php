@@ -5,6 +5,7 @@ namespace ScriptFUSION\Steam250;
 
 use ScriptFUSION\Steam250\Import\Club250\Club250AppListCommand;
 use ScriptFUSION\Steam250\Import\Club250\Club250TagsCommand;
+use ScriptFUSION\Steam250\Import\Club250\Club250SaleCommand;
 use ScriptFUSION\Steam250\Import\Club250\Club250StoriesCommand;
 use ScriptFUSION\Steam250\Import\Club250\Club250StoriesRefreshCommand;
 use ScriptFUSION\Steam250\Import\Club250\Club250TrendingCommand;
@@ -28,6 +29,7 @@ final class Application
             new Club250TagsCommand,
             new Club250TrendingCommand,
             new Club250StoriesCommand,
+            new Club250SaleCommand,
             new Club250StoriesRefreshCommand,
             new PlayersImportCommand,
             new TopSellersCommand,

@@ -85,6 +85,11 @@ final class DatabaseFactory
                 score INTEGER NOT NULL,
                 PRIMARY KEY(list_id, rank)
             );
+            CREATE TABLE IF NOT EXISTS c250_sale (
+                name TEXT NOT NULL,
+                start TEXT NOT NULL,
+                end TEXT NOT NULL
+            );
             CREATE TABLE IF NOT EXISTS c250_stories (
                 id INTEGER PRIMARY KEY NOT NULL,
                 app_id INTEGER NOT NULL,
